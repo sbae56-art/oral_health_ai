@@ -12,22 +12,22 @@ class StartScanButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       width: double.infinity,
-      height: 58,
+      height: 54,
       child: ElevatedButton(
         onPressed: onPressed,
         style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFF007C7A),
+          backgroundColor: const Color(0xFF067E80),
           foregroundColor: Colors.white,
-          elevation: 8,
-          shadowColor: const Color(0x55007C7A),
+          elevation: 10,
+          shadowColor: const Color(0x55067E80),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(30),
+            borderRadius: BorderRadius.circular(28),
           ),
         ),
         child: const Text(
           'Start New Scan',
           style: TextStyle(
-            fontSize: 18,
+            fontSize: 17,
             fontWeight: FontWeight.w700,
           ),
         ),

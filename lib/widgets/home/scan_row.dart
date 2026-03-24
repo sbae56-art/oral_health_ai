@@ -9,46 +9,107 @@ class ScanRow extends StatelessWidget {
     required this.item,
   });
 
+  Color _dotColor(RiskLevel level) {
+    switch (level) {
+      case RiskLevel.normal:
+        return const Color(0xFF35C759);
+      case RiskLevel.caution:
+        return const Color(0xFFFF9F0A);
+      case RiskLevel.highRisk:
+        return const Color(0xFFFF453A);
+    }
+  }
+
+  Color _chipBgColor(RiskLevel level) {
+    switch (level) {
+      case RiskLevel.normal:
+        return const Color(0xFFEAF7EE);
+      case RiskLevel.caution:
+        return const Color(0xFFFFF1DE);
+      case RiskLevel.highRisk:
+        return const Color(0xFFFFE7EA);
+    }
+  }
+
+  Color _chipTextColor(RiskLevel level) {
+    switch (level) {
+      case RiskLevel.normal:
+        return const Color(0xFF35C759);
+      case RiskLevel.caution:
+        return const Color(0xFFFF9F0A);
+      case RiskLevel.highRisk:
+        return const Color(0xFFFF5B66);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final accent = _dotColor(item.riskLevel);
+
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       child: Row(
         children: [
           Container(
             width: 10,
             height: 10,
             decoration: BoxDecoration(
-              color: item.isHighRisk
-                  ? const Color(0xFFFF4A4A)
-                  : const Color(0xFF008C8C),
+              color: accent,
               shape: BoxShape.circle,
             ),
           ),
           const SizedBox(width: 14),
           Expanded(
-            child: Text(
-              item.status,
-              style: const TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w500,
-                color: Colors.black,
-              ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  item.date,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                    color: Colors.black,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Row(
+                  children: [
+                    Text(
+                      '${item.riskPercent}%',
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w500,
+                        color: accent,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: _chipBgColor(item.riskLevel),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Text(
+                        item.label,
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                          color: _chipTextColor(item.riskLevel),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
             ),
           ),
-          Text(
-            item.date,
-            style: const TextStyle(
-              fontSize: 14,
-              color: Color(0xFF9D9D9D),
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-          const SizedBox(width: 10),
           const Icon(
             Icons.chevron_right,
-            color: Color(0xFFC2C2C2),
-            size: 22,
+            size: 20,
+            color: Color(0xFFD0D0D5),
           ),
         ],
       ),

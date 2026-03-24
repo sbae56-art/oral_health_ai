@@ -15,7 +15,7 @@ class RecentScansCard extends StatelessWidget {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: const Color(0xFFF0F0F0),
+        color: const Color(0xFFF7F7F9),
         borderRadius: BorderRadius.circular(22),
       ),
       child: Column(
@@ -30,7 +30,7 @@ class RecentScansCard extends StatelessWidget {
                 const Divider(
                   height: 1,
                   thickness: 1,
-                  color: Color(0xFFE1E1E1),
+                  color: Color(0xFFEAEAF0),
                 ),
             ],
           );

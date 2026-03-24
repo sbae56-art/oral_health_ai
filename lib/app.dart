@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'screens/auth/sign_in_screen.dart';
+import 'screens/home_screen.dart';
 
 class OraQApp extends StatelessWidget {
   const OraQApp({super.key});
@@ -14,7 +14,7 @@ class OraQApp extends StatelessWidget {
         scaffoldBackgroundColor: Colors.white,
         fontFamily: 'Arial',
       ),
-      home: const SignInScreen(),
+      home: const HomeScreen(),
     );
   }
 }
