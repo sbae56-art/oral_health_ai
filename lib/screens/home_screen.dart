@@ -6,6 +6,7 @@ import '../widgets/home/recent_scans_card.dart';
 import '../widgets/home/start_scan_button.dart';
 import '../widgets/home/summary_card.dart';
 import 'profile_screen.dart';
+import 'camera_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -84,7 +85,12 @@ class HomeScreen extends StatelessWidget {
               const Spacer(),
               StartScanButton(
                 onPressed: () {
-                  // TODO: 새 스캔 화면 연결
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const CameraScreen(),
+                    ),
+                  );
                 },
               ),
             ],
